@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Marks Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">CM</div>
+    <div class="brand-copy">
+      <p class="kicker">CAMPUS • ACADEMIC OVERVIEW</p>
+      <h1>Campus Marks Dashboard</h1>
+      <p>A simple space to organize scores and review class performance.</p>
+    </div>
+    <button id="restoreBtn" class="btn outline" type="button">Restore demo</button>
+  </header>
+
+  <main>
+    <section class="summary-grid">
+      <article class="summary-card"><span>Students listed</span><strong id="totalCount">0</strong><small>Current entries</small></article>
+      <article class="summary-card"><span>Class average</span><strong id="classAverage">—</strong><small>Across all scores</small></article>
+      <article class="summary-card"><span>Top score</span><strong id="topScore">—</strong><small>Highest score</small></article>
+    </section>
+
+    <section class="workspace">
+      <aside class="entry-panel">
+        <div class="panel-title"><span class="step">＋</span><div><h2>Add student</h2><p>Enter details below</p></div></div>
+        <form id="recordForm">
+          <label for="fullName">Student name</label>
+          <input id="fullName" type="text" placeholder="Enter full name" maxlength="70" required>
+          <label for="courseName">Subject</label>
+          <input id="courseName" type="text" placeholder="e.g. Data Structures" maxlength="70" required>
+          <label for="score">Score out of 100</label>
+          <input id="score" type="number" min="0" max="100" step="1" placeholder="Enter score" required>
+          <button class="btn primary full" type="submit">Add student</button>
+        </form>
+        <p id="entryStatus" class="status" role="status"></p>
+      </aside>
+
+      <section class="records-panel">
+        <div class="panel-title"><span class="step">≡</span><div><h2>Students</h2><p>Browse and manage the class list</p></div></div>
+        <div class="toolbar">
+          <input id="filterBox" type="search" placeholder="Search by name or subject..." aria-label="Search students">
+          <span class="live-tag">CLASS OVERVIEW</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Student</th><th>Subject</th><th>Score</th><th>Performance</th><th></th></tr></thead>
+            <tbody id="recordsBody"></tbody>
+          </table>
+        </div>
+        <p id="noRecords" class="no-records" hidden>No students match your search.</p>
+        <div class="bottom-actions">
+          <button id="saveJson" class="btn light" type="button">Download data</button>
+          <label for="loadJson" class="btn light upload-label">Load data</label>
+          <input id="loadJson" type="file" accept=".json,application/json" hidden>
+        </div>
+        <p id="fileStatus" class="status" role="status"></p>
+      </section>
+    </section>
+    <section class="note-strip"><strong>Data options</strong><span>Save a copy of the current information or load a previously saved file.</span></section>
+  </main>
+  <footer>Campus Marks Dashboard <span>· Academic overview</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
